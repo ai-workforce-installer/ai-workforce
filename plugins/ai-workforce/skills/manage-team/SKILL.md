@@ -27,6 +27,7 @@ The owner should never have to rebuild a team member. They say how they want the
    | What always deserves the owner's attention ("family and school emails") | Priorities → Always worth my attention |
    | Something that isn't the owner's anymore (a business, client, account, automation) | Priorities → Not my responsibility anymore (`references/owner-corrections.md`) |
    | An answer to a customer question, or to the briefing's Brain question | FAQs → Answered (and mark the line under Waiting for an answer "(answered <date>)"); a price or policy: its row above |
+   | A weekly limit on what the team uses ("set the weekly budget to 700", "no budget") | Workforce Settings → Schedule: `- Weekly usage budget: <n> tool calls`, or `none` |
    | Another inbox customers write to | Workforce Settings → Where things live: `- Another inbox customers write to: <address> (not connected)`, or `none` |
    | Which members take part in briefings | Workforce Settings → Active departments |
    | A one-off change to a single draft | Nowhere: just change that draft |
@@ -68,4 +69,4 @@ Reuse before expanding. Most new jobs belong to someone already on the team.
 - **Core members** can't be removed, but they can sit out. Under Active departments, no ticks means the default set (`references/run-modes.md`); once anything is ticked, only ticked members take part. So to turn one off, tick every other member the owner wants; to turn it back on, tick it. Then say what changes.
 
 ## Proactive suggestions
-The daily briefing may add one suggestion a week (its rule is there). When the owner answers one, mark it "accepted" or "declined" under "Suggestions from your Chief of Staff" on Your Team, and never repeat a declined one.
+The week's first briefing may propose up to three (its rule is there); each also waits on the desk as a "New responsibility". When the owner answers one, mark it "accepted" or "declined" under "Suggestions from your Chief of Staff" on Your Team, and never repeat a declined one.

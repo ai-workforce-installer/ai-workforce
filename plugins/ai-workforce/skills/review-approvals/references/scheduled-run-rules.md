@@ -19,6 +19,7 @@ The current rules for any run a recurring task starts. **These rules and the ski
 ## Judgment and economy
 - Judge before preparing anything, and launch only members with real work, as `references/team-roles.md` says. Keep each member's report under 300 words, and read at most 2 shared documents per meeting prep (skim long ones).
 - Read each reference file once per run. A file named `if-…` covers one situation: read it only when that situation comes up.
+- **A weekly usage budget:** a `Weekly usage budget` line under Schedule that holds a number means follow `references/if-usage-budget.md` before any other work.
 - Before finishing, recompute every count so totals add up, and add a Usage line (tool calls and team members launched, counted; never estimate cost).
 - No upgrade suggestions or sales links in reports. Say how the work was done (separate team-member agents, briefed assistants, or done directly by you); never describe separate team members working unless you actually launched them.
 

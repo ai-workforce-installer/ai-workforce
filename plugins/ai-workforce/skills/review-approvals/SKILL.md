@@ -83,7 +83,7 @@ For each approved item, carry out exactly its Exact action, nothing more, one it
 - **Send message:** as "Sending on the owner's yes" says.
 - **Calendar with others:** on Google Calendar, create or change the event exactly as described, with the listed attendees. To decline an invitation the owner named, respond "no" to that event only, with no note unless the owner gave one, and never delete it. Outlook or paste mode: give the owner the exact event (title, date, time, attendees) to add themselves.
 - **Spend money, Financial record, Publish, Irreversible change (including deleting):** never perform these: give the owner the exact steps.
-- **Other:** only a reversible action Claude may take with the owner's yes; otherwise the steps. A **Priority suggestion** approved: add that goal to This quarter's goals on Priorities (in place of a `not set` line, or as the next one), in the owner's wording if they changed it.
+- **Other:** only a reversible action Claude may take with the owner's yes; otherwise the steps. A **Priority suggestion** approved: add that goal to This quarter's goals on Priorities (in place of a `not set` line, or as the next one), in the owner's wording if they changed it. A **New responsibility** approved: hand that one job to `schedule-workforce` now (what it will use, then created and confirmed), and mark its line on Your Team "accepted"; rejected: "declined", and it isn't proposed again for 30 days.
 
 **Update each row** so it's clear who finished what:
 - **Done:** the team carried it out completely (the event exists, the reply went and has its receipt), or the owner says they did their part, acknowledged it or already handled it (Owner note: their words).
