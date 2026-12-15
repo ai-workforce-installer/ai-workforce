@@ -85,7 +85,7 @@ For each item in the first five buckets, the assigned member does the next usefu
 
 **Limits per run:** read at most 30 messages in full and draft at most 5 replies (the morning run sets its own limit by how fast the owner clears them: `daily-executive-briefing`, "Clear first"). Anything beyond becomes a row in the open-work queue (`references/run-tracking.md` section 6), so nothing silently drops and the next run picks it up first.
 
-**Two labels, kept true (Gmail).** `Team/Needs you` goes on a thread with an open row waiting on the owner, `Team/Draft ready` on one whose reply draft is saved; the Chief of Staff adds them when it logs the rows, creating the two labels once if they're missing, and takes a label off when its row closes. A run adds or removes no other label but the owner's `Team/To do` (next), and never archives, trashes or marks anything.
+**Two labels, kept true (Gmail).** `Team/Needs you` goes on a thread with an open row waiting on the owner, `Team/Draft ready` on one whose reply draft is saved; the Chief of Staff adds them when it logs the rows, creating them and `Team/To do` once if missing, and takes a label off when its row closes. A run adds or removes no other label but the owner's `Team/To do` (next), and never archives, trashes or marks anything.
 
 **A third label is the owner's (Gmail).** `Team/To do` on any thread, or a note sent to their own address whose first line starts "Team", hands that thread to the team without opening Claude. Each run looks for them with one more search, `{label:team-to-do (in:sent to:me after:<start>)}`, and follows `references/if-handed-over.md` for every thread it returns.
 

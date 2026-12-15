@@ -987,6 +987,7 @@ class ASmallerInbox(unittest.TestCase):
         ic = read(SizeBudget.ref("inbox-coverage.md"))
         for must in ["**Two labels, kept true (Gmail).**", "`Team/Needs you` goes on a thread with an open row waiting on the owner",
                      "`Team/Draft ready` on one whose reply draft is saved", "takes a label off when its row closes",
+                     "creating them and `Team/To do` once if missing",   # 1.3.1: else the owner has no label to put on a thread
                      "A run adds or removes no other label but the owner's `Team/To do` (next), and never archives, trashes or marks anything",   # 1.3.0: the hand-off label
                      "- Routine thread IDs: <ids> (kept here for the desk's archive card)"]:
             self.assertIn(must, ic)
