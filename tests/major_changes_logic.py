@@ -145,3 +145,64 @@ def about_to_slip(promises, today, next_working_day, named_before=()):
     """A promise with a stated date of today or the next working day, nothing sent yet, is named once before it is late."""
     return [p["what"] for p in promises
             if p.get("due") in (today, next_working_day) and not p.get("sent") and p["what"] not in named_before]
+
+
+# ---- M1: the morning message inside Claude Duet's brief ----
+
+def morning_report(schedule_line, result="Complete", urgent_today=False, mornings_since_switch=99, attended=False):
+    """How a morning run's result reaches the owner. The run's work, record, desk and lock never change."""
+    duet = "inside Duet's brief" in (schedule_line or "")
+    out = {"for_today_block": duet, "notify": True, "adds": None, "notified_line": None, "work_changed": False}
+    if attended:
+        out["notify"] = False                                  # answered in the chat the owner is in, as always
+        out["answered_in_chat"] = True
+        return out
+    if not duet:
+        return out
+    new = mornings_since_switch <= 3
+    out["notify"] = result != "Complete" or urgent_today or new
+    if new:
+        out["adds"] = "Sent because this is new."
+    if not out["notify"]:
+        out["notified_line"] = "Notified: not requested (inside Duet's brief)"
+    return out
+
+
+def for_today_block(counts, needs_most, ready, waiting_on):
+    """Five lines at most, facts only, for another assistant to pass on."""
+    lines = ["Finished: %d. Ready for you: %d. Needs you: %d. Waiting on someone: %d." % counts]
+    if needs_most:
+        lines.append("Needs you most: " + needs_most)
+    if ready:
+        lines.append("Ready to send: " + ready)
+    if waiting_on:
+        lines.append("Waiting on: " + waiting_on)
+    lines.append("Say 'clear my desk' in Claude for the rest.")
+    return lines[:5]
+
+
+# ---- M4: work handed over from the inbox ----
+
+HANDOFF_SEARCH = "{label:team-to-do (in:sent to:me after:<start>)}"
+
+
+def handed_over(threads, handled_ids=()):
+    """threads: {"id", "labelled", "to_self", "in_sent", "top_line", "forwarded_text", "understood", "has_draft"}.
+    Returns the open-work rows, the label changes, and what was sent (always nothing)."""
+    rows, labels, handled, sent = [], [], [], []
+    for th in threads:
+        note = th.get("to_self") and th.get("in_sent")         # really sent by the owner; a look-alike From is not in Sent
+        if not (th.get("labelled") or note) or th["id"] in handled_ids:
+            continue
+        asked = th.get("top_line") if note and th.get("top_line") else "the thread's own next step"
+        row = {"work_key": "handoff:" + th["id"], "next_action": asked, "marked": "(you handed this over)"}
+        if th.get("understood", True) is False:
+            row["next_action"] = "one question for the desk: what should be done with this?"
+        rows.append(row)
+        if th.get("labelled"):
+            labels.append((th["id"], "remove", "Team/To do"))
+            labels.append((th["id"], "add", "Team/Draft ready" if th.get("has_draft") else "Team/Needs you"))
+        else:
+            handled.append(th["id"])
+    return {"rows": rows, "labels": labels, "handled_list": handled, "sent": sent,
+            "counts_toward_coverage": False, "moves_bookmark": False}

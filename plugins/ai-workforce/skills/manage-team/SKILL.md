@@ -1,6 +1,6 @@
 ---
 name: manage-team
-description: This skill should be used when the owner changes how the team works or who is on it, or corrects what the team thinks matters, such as "from now on…", "always…", "never…", "make those replies shorter and friendlier", "our refund policy changed", "we raised our prices", "that isn't my responsibility anymore", "stop bringing this up", "that company isn't one of my businesses anymore", "this kind of email doesn't matter to me", "family and school emails matter", "add a team member", "I'd like someone handling my podcast", "do we need another person for this?", "turn off Finance", or "remove the Podcast Producer".
+description: This skill should be used when the owner changes how the team works or who is on it, or corrects what the team thinks matters, such as "from now on…", "always…", "never…", "make those replies shorter and friendlier", "our refund policy changed", "we raised our prices", "that isn't my responsibility anymore", "stop bringing this up", "that company isn't one of my businesses anymore", "this kind of email doesn't matter to me", "family and school emails matter", "add a team member", "I'd like someone handling my podcast", "do we need another person for this?", "turn off Finance", "remove the Podcast Producer", "set the weekly budget to 700", "put my briefing in Duet's brief", or "morning message from the team".
 metadata:
   version: "1.2.0"
 ---
@@ -67,6 +67,9 @@ Reuse before expanding. Most new jobs belong to someone already on the team.
 - **Change a custom member:** edit its block after the owner confirms the new wording.
 - **Retire one:** set Status to "Retired" (never delete the block), and offer to pause any recurring responsibility it had.
 - **Core members** can't be removed, but they can sit out. Under Active departments, no ticks means the default set (`references/run-modes.md`); once anything is ticked, only ticked members take part. So to turn one off, tick every other member the owner wants; to turn it back on, tick it. Then say what changes.
+
+## The morning message inside Claude Duet
+"Put my briefing in Duet's brief", "I use Claude Duet", or "morning message from the team". Setup never asks about this. On the owner's word, save under Schedule `- Morning message: inside Duet's brief (since <date>)`, or `- Morning message: from the team`. Switching to Duet, say three things plainly: the morning run still does all its work and puts five "For today" lines at the top of each briefing in Notion; Duet has to be told once to read them (give them the line to say to Duet: "In my morning brief, read the newest page in the Briefings list of my Business Brain in Notion and include its 'For today' lines."); and nobody has yet seen Duet's brief pick them up, so the team keeps sending its own message for three more mornings, and "morning message from the team" switches back at any time.
 
 ## Proactive suggestions
 The week's first briefing may propose up to three (its rule is there); each also waits on the desk as a "New responsibility". When the owner answers one, mark it "accepted" or "declined" under "Suggestions from your Chief of Staff" on Your Team, and never repeat a declined one.
