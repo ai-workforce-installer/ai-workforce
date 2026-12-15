@@ -30,12 +30,28 @@ A file install doesn't update itself: download and upload the new file for each 
 
 Claude Code: `/plugin install ai-workforce --marketplace ai-workforce-installer/ai-workforce`
 
+## Check it worked
+
+Start a **new** chat and ask: `Is my AI team installed?`
+
+You get six short lines: the version you're on, how your team will run in that chat, which of your apps are connected, whether your workspace is set up, whether a newer version is out, and what to say next. Nothing is changed and nothing is sent.
+
 ## Then
 
 1. Optional: connect Notion and your email and calendar apps now. If you skip this, setup asks what you use and walks you through connecting each one, waiting until it works. Only Notion is required.
 2. Start a **new** chat and send: `Set up my AI team. My website is [your website].`
 
 In one sitting, your Chief of Staff connects your apps, learns your business from your website, and has the team do its first real job with you. After that, just talk to your team: "Clear my desk" (everything waiting on you, one card at a time), "Have Marketing work on this", "What's my team been working on?", "Can someone handle this every Friday?", "Pause the team"
+
+## Updating
+
+1. **Installed from the repository (Option A):** in **Customize → Plugins**, update AI Workforce. If no update shows, remove the AI Workforce marketplace and add it again (Install, steps 3 to 5).
+2. **Installed from a file (Option B):** download the new `ai-workforce.plugin` and upload it. A file never updates itself.
+3. In a new chat, ask `Which version am I on?` It names the version and says whether your workspace has improvements waiting. If it does, say `Update my team workspace`: that only adds what's missing and never changes what you wrote.
+
+Your recurring tasks need nothing: each follows the installed plugin on its next run. Your Business Brain is never touched by an update. Your team also tells you when a newer version is out, at the end of "What's my team been working on?".
+
+## Good to know
 
 AI Workforce is in beta. Your recurring tasks always follow the version of AI Workforce you have installed, so after you update the plugin they work the new way on their next run; the tasks themselves never change. When your team runs on its own, a built-in lock refuses the tools that send, delete, share or book (still being proven live in scheduled runs). A reply is sent for you only if you switch that on, and then only on your yes to that reply in a chat you are in. For what's enforced, what's been tested live and what hasn't yet, see [What you can rely on](plugins/ai-workforce/README.md#what-you-can-rely-on-and-how-we-know).
 

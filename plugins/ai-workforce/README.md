@@ -293,6 +293,10 @@ A file install doesn't update itself: download and upload the new file for each 
 
 In Claude Code: `/plugin install ai-workforce --marketplace ai-workforce-installer/ai-workforce`
 
+**Check it worked:** in a new chat, ask "Is my AI team installed?" Six short lines: your version, how your team will run in that chat, which apps are connected, whether your workspace is set up, whether a newer version is out, and what to say next. Nothing is changed.
+
+**Updating:** update as above (Option A in Customize → Plugins; Option B by uploading the new file), then ask "Which version am I on?" in a new chat. If it says your workspace has improvements waiting, say "Update my team workspace". Recurring tasks need nothing.
+
 Then:
 1. Optional: connect Notion (required) and your email, calendar and file apps. If you skip this, setup asks what you use (Google, Microsoft 365, or neither) and walks you through each one, waiting until it is connected.
 2. Start a **new** chat and say: "Set up my AI team."

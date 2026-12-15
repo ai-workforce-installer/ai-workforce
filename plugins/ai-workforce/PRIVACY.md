@@ -17,7 +17,7 @@ Each of those services handles your information under its own terms. You choose 
 The plugin lists two connectors so Claude can offer them: Notion's (`mcp.notion.com`) and HighLevel's (`services.leadconnectorhq.com`). Neither can see anything until you sign in to it and allow access.
 
 ## The one request the plugin makes outside your apps
-When you ask what your team has been working on, it may read one small public text file in this plugin's GitHub repository to see whether a newer version exists. That request carries nothing about you or your business.
+When you ask what your team has been working on, or check your install, it may read one small public text file in this plugin's GitHub repository to see whether a newer version exists. That request carries nothing about you or your business.
 
 ## The safety check
 When your team runs on its own, a check decides whether a tool may be used and refuses the ones that send, delete, share or book. It runs where Claude runs your session. It looks at the tool call in front of it and at that session's own record (to tell whether a recurring task started the run), keeps a small note in a temporary folder, and sends nothing anywhere.

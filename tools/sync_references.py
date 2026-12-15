@@ -21,7 +21,8 @@ CANONICAL_HOME = {  # file -> skill folder that owns the original
        "if-old-task.md", "if-owner-corrects.md", "if-queuing-a-decision.md", "if-run-unfinished.md",
        "if-numbers-missing.md", "if-commitments.md", "if-case.md",                         # 1.1.0
        "if-goals-stale.md", "if-weekly-recap.md",                                          # 1.2.0
-       "if-usage-budget.md", "if-weekly-scan.md", "if-watch.md", "if-duet.md"]},           # 1.3.0
+       "if-usage-budget.md", "if-weekly-scan.md", "if-watch.md", "if-duet.md",
+       "if-pipeline-summary.md"]},                                                         # 1.3.0
     **{f: "inbox-triage" for f in ["if-inbox-gap.md", "if-quick-look.md", "if-urgent-only.md", "if-search-stops.md",
        "if-handed-over.md"]},                                                               # 1.3.0
     "if-proving-live.md": "workforce-self-test",   # the live acceptance script: only the self-test reads it

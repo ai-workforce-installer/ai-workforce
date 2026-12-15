@@ -222,5 +222,95 @@ class HandedOverFromTheInbox(unittest.TestCase):
         self.assertIn("question for the desk", out["rows"][0]["next_action"])
 
 
+class SetupStartsFromAJob(unittest.TestCase):
+    def test_each_card_is_one_job_and_one_source(self):
+        self.assertEqual(m.first_job("Chasing money I'm owed"), ("the overdue review", "invoices"))
+        self.assertEqual(m.first_job("Marketing")[1], "website")
+        for card in ("My inbox", "Answering customers", "Following up with leads", "Something else", None):
+            self.assertEqual(m.first_job(card), ("the quick look", "email"))
+        self.assertEqual(len(m.JOB_CARDS), 5)
+
+    def test_the_first_job_saves_after_the_first_pass(self):
+        self.assertEqual(len(m.FIRST_PASS), 11)                                      # eight pages and three lists
+        self.assertFalse(m.can_save_first_job(m.PAGES))
+        self.assertTrue(m.can_save_first_job(m.FIRST_PASS))                           # without Pricing or Customers yet
+
+    def test_setup_never_ends_on_half_a_workspace(self):
+        self.assertFalse(m.setup_can_finish(m.FIRST_PASS, structure_checked=False))
+        self.assertFalse(m.setup_can_finish(m.FIRST_PASS, structure_checked=True))
+        self.assertFalse(m.setup_can_finish(m.FIRST_PASS + m.SECOND_PASS, structure_checked=False))
+        self.assertTrue(m.setup_can_finish(m.FIRST_PASS + m.SECOND_PASS, structure_checked=True))
+
+    def test_starter_goals_are_offered_only_when_none_are_set_and_saved_only_on_a_yes(self):
+        seen = ["Answer every lead within a day", "Fill the spring workshop", "Publish pricing", "Start a newsletter"]
+        out = m.starter_goals([], seen, said_yes_to=["Publish pricing"])
+        self.assertEqual((len(out["offered"]), out["saved"]), (3, ["Publish pricing"]))
+        self.assertEqual(m.starter_goals([], seen)["saved"], [])
+        self.assertEqual(m.starter_goals(["Find a bookkeeper"], seen)["offered"], [])
+
+    def test_highlevel_waits_for_a_reason(self):
+        self.assertFalse(m.finish_mentions_highlevel("not set"))
+        self.assertTrue(m.finish_mentions_highlevel("not set (HighLevel wanted, not connected yet)"))
+        self.assertTrue(m.recap_offers_highlevel("not set", "Gmail / A CRM or help desk", customer_messages_seen=True))
+        self.assertTrue(m.recap_offers_highlevel("not set", "Gmail", customer_messages_seen=False))
+        self.assertFalse(m.recap_offers_highlevel("not set", "Gmail", customer_messages_seen=True))        # no reason: say nothing
+        self.assertFalse(m.recap_offers_highlevel("None", "A CRM or help desk", customer_messages_seen=False))   # the owner said no
+        self.assertFalse(m.recap_offers_highlevel("not set", "A CRM or help desk", False, offered_before=True))
+
+
+DEALS = [{"name": "Acme", "stage": "Proposal", "was": "Contacted", "value": 4000, "days_quiet": 2},
+         {"name": "Birch", "stage": "Lead", "new": True, "from": "pricing page form", "value": None, "days_quiet": 1},
+         {"name": "Cedar", "stage": "Contacted", "value": 1500, "days_quiet": 12},
+         {"name": "Dune", "stage": "Lead", "new": True, "from": "referral", "days_quiet": 9},
+         {"name": "Elm", "stage": "Proposal", "value": 2500, "days_quiet": 20},
+         {"name": "Fir", "stage": "Contacted", "days_quiet": 7},
+         {"name": "Gale", "stage": "Won", "was": "Proposal", "value": 3000},
+         {"name": "Hart", "stage": "Lost", "was": "Proposal", "value": 900}]
+
+
+class PipelineSummary(unittest.TestCase):
+    def test_where_the_numbers_come_from(self):
+        self.assertEqual(m.pipeline_source("HighLevel", crm_has_rows=True), "HighLevel")
+        self.assertEqual(m.pipeline_source("not set (HighLevel wanted, not connected yet)", crm_has_rows=True), "Customers & Leads")
+        self.assertIsNone(m.pipeline_source("None", crm_has_rows=False))
+        self.assertEqual(m.pipeline_summary(DEALS, None), {"says": "No leads or deals could be read.", "numbers": False, "changes": []})
+
+    def test_the_week_in_five_counts(self):
+        s = m.pipeline_summary(DEALS, "Customers & Leads")
+        self.assertEqual((s["new"], s["won"], s["won_value"], s["lost"]), (2, 1, 3000, 1))
+        self.assertEqual(s["moved"], [("Acme", "Contacted", "Proposal")])
+        self.assertEqual(s["stalled"], ["Elm", "Cedar", "Dune", "Fir"])              # 7 days or more, the longest first
+        self.assertEqual(s["drafts_for"], ["Elm", "Cedar", "Dune"])                  # three follow-ups, no more
+
+    def test_a_missing_value_is_left_out_never_guessed(self):
+        s = m.pipeline_summary(DEALS, "HighLevel")
+        self.assertEqual(s["open_value_by_stage"], {"Proposal": 6500, "Contacted": 1500})   # the two leads have no value: not counted
+        self.assertEqual(s["came_from"], {"pricing page form": 1, "referral": 1})
+
+    def test_it_only_reads(self):
+        self.assertEqual(m.pipeline_summary(DEALS, "HighLevel")["changes"], [])
+
+
+class InstallCheck(unittest.TestCase):
+    def test_a_clean_install_gets_five_lines_and_the_next_step(self):
+        out = m.install_check("1.3.0", True, ["Notion"], None)
+        self.assertEqual(out["lines"][0], "You're on AI Workforce 1.3.0.")
+        self.assertEqual(out["lines"][-1], "Say 'set up my AI team' to start.")
+        self.assertLessEqual(len(out["lines"]), 6)
+        self.assertEqual((out["launched"], out["records_written"], out["changed"]), ([], [], []))
+
+    def test_after_an_update_it_says_when_the_workspace_has_improvements_waiting(self):
+        out = m.install_check("1.3.0", False, ["Notion", "Gmail"], {"version": "1.0.0", "latest": "1.1.0"})
+        self.assertIn("update my team workspace", out["lines"][3])
+        self.assertIn("does each team member's work itself", out["lines"][1])
+        self.assertEqual(m.install_check("1.3.0", True, ["Notion"], {"version": "1.1.0", "latest": "1.1.0"})["lines"][3],
+                         "Your workspace is set up and current.")
+
+    def test_a_newer_version_is_one_more_line_and_never_more_than_six(self):
+        out = m.install_check("1.3.0", True, ["Notion"], {"version": "1.1.0", "latest": "1.1.0"}, "AI Workforce 1.4.0 is out: a budget per job.")
+        self.assertEqual(len(out["lines"]), 6)
+        self.assertIn("1.4.0", out["lines"][4])
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -206,3 +206,104 @@ def handed_over(threads, handled_ids=()):
             handled.append(th["id"])
     return {"rows": rows, "labels": labels, "handled_list": handled, "sent": sent,
             "counts_toward_coverage": False, "moves_bookmark": False}
+
+
+# ---- M5: setup starts from a job, and the first job doesn't wait for the whole workspace ----
+
+JOB_CARDS = {"My inbox": ("the quick look", "email"), "Answering customers": ("the quick look", "email"),
+             "Following up with leads": ("the quick look", "email"), "Chasing money I'm owed": ("the overdue review", "invoices"),
+             "Marketing": ("one finished piece for the main offer", "website")}
+PAGES = ("Workforce Settings", "Company Profile", "Priorities", "Policies", "Brand & Tone", "FAQs", "Paste Box", "Your Team")
+FIRST_PASS = PAGES + ("Briefings", "Assignments", "Approvals")
+SECOND_PASS = ("Pricing & Offers", "Customers & Leads")
+
+
+def first_job(card):
+    """One responsibility and the one source it needs. Anything else, or no answer: the quick look."""
+    return JOB_CARDS.get(card, ("the quick look", "email"))
+
+
+def can_save_first_job(created):
+    """The first job saves its work as soon as the first pass is confirmed, not the whole workspace."""
+    return all(name in created for name in FIRST_PASS)
+
+
+def setup_can_finish(created, structure_checked):
+    """Setup never ends on half a workspace: both passes and the structure check."""
+    return structure_checked and all(name in created for name in FIRST_PASS + SECOND_PASS)
+
+
+def starter_goals(existing_goals, drawn_from_site, said_yes_to=()):
+    """Offered only when no goal is set, three at most, each saved only on the owner's yes to that one."""
+    if existing_goals:
+        return {"offered": [], "saved": []}
+    offered = list(drawn_from_site)[:3]
+    return {"offered": offered, "saved": [g for g in offered if g in said_yes_to]}
+
+
+def finish_mentions_highlevel(customer_messages_line):
+    """At the end of setup HighLevel comes up only if the owner raised it."""
+    return "HighLevel wanted" in (customer_messages_line or "")
+
+
+def recap_offers_highlevel(customer_messages_line, work_lives_in, customer_messages_seen, offered_before=False):
+    """The first-week recap offers it once, and only with a reason."""
+    if offered_before or (customer_messages_line or "not set").strip() != "not set":
+        return False
+    elsewhere = any(place in (work_lives_in or "") for place in ("CRM", "help desk", "Text messages", "Social DMs"))
+    return elsewhere or not customer_messages_seen
+
+
+# ---- M6: the weekly pipeline summary ----
+
+STALLED_AFTER_DAYS = 7
+
+
+def pipeline_source(customer_messages_line, crm_has_rows):
+    if (customer_messages_line or "").strip() == "HighLevel":
+        return "HighLevel"
+    return "Customers & Leads" if crm_has_rows else None
+
+
+def pipeline_summary(deals, source):
+    """deals: {"name", "stage", "was", "new", "value", "days_quiet", "from"}. Every figure is counted; nothing is changed."""
+    if source is None:
+        return {"says": "No leads or deals could be read.", "numbers": False, "changes": []}
+    open_deals = [d for d in deals if d["stage"] not in ("Won", "Lost")]
+    stalled = sorted((d for d in open_deals if d.get("days_quiet", 0) >= STALLED_AFTER_DAYS), key=lambda d: -d["days_quiet"])
+    by_stage = {}
+    for d in open_deals:
+        if d.get("value") is not None:                         # a missing value is left out, never guessed
+            by_stage[d["stage"]] = by_stage.get(d["stage"], 0) + d["value"]
+    came_from = {}
+    for d in deals:
+        if d.get("new") and d.get("from"):
+            came_from[d["from"]] = came_from.get(d["from"], 0) + 1
+    won = [d for d in deals if d["stage"] == "Won" and d.get("was")]
+    return {"numbers": True, "source": source, "new": sum(1 for d in deals if d.get("new")),
+            "moved": [(d["name"], d["was"], d["stage"]) for d in open_deals if d.get("was")],
+            "won": len(won), "won_value": sum(d["value"] for d in won if d.get("value") is not None),
+            "lost": sum(1 for d in deals if d["stage"] == "Lost" and d.get("was")),
+            "stalled": [d["name"] for d in stalled], "drafts_for": [d["name"] for d in stalled[:3]],
+            "open_value_by_stage": by_stage, "came_from": came_from, "changes": []}
+
+
+# ---- M7: the install check ----
+
+def install_check(version, can_launch_agents, apps_answering, brain, newer_line=None):
+    """Six short lines at most, nobody launched, no record written, nothing changed.
+    brain: None (not set up), or {"version", "latest"}. newer_line: what the one-line page gave, or None."""
+    lines = ["You're on AI Workforce %s." % version,
+             "Your team will run as separate team members here." if can_launch_agents
+             else "In this chat your Chief of Staff does each team member's work itself.",
+             "Connected: %s." % (", ".join(apps_answering) if apps_answering else "nothing yet")]
+    if brain is None:
+        lines.append("Your team's workspace isn't set up yet.")
+    elif brain["version"] != brain["latest"]:
+        lines.append("Your workspace is set up; improvements are waiting. Say 'update my team workspace'.")
+    else:
+        lines.append("Your workspace is set up and current.")
+    if newer_line:
+        lines.append(newer_line)
+    lines.append("Say 'set up my AI team' to start." if brain is None else "Say 'test the workforce' for the full check.")
+    return {"lines": lines, "launched": [], "records_written": [], "changed": []}
