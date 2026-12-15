@@ -39,4 +39,4 @@ In one sitting, your Chief of Staff connects your apps, learns your business fro
 
 AI Workforce is in beta. Your recurring tasks always follow the version of AI Workforce you have installed, so after you update the plugin they work the new way on their next run; the tasks themselves never change. When your team runs on its own, a built-in lock refuses the tools that send, delete, share or book (still being proven live in scheduled runs). A reply is sent for you only if you switch that on, and then only on your yes to that reply in a chat you are in. For what's enforced, what's been tested live and what hasn't yet, see [What you can rely on](plugins/ai-workforce/README.md#what-you-can-rely-on-and-how-we-know).
 
-Full details: [plugins/ai-workforce/README.md](plugins/ai-workforce/README.md)
+Full details: [plugins/ai-workforce/README.md](plugins/ai-workforce/README.md) · [Privacy](plugins/ai-workforce/PRIVACY.md)

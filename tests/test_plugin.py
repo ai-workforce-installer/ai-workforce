@@ -449,12 +449,12 @@ class SizeBudget(unittest.TestCase):
         # Gmail inbox. Its normal-run size did not grow (the wrong Unix-seconds advice it replaces was cut).
         # 1.2.0 raised the morning run, and only the morning run. Normal run: +320 (113,700 to 114,020) for three lines in the
         # briefing that send a run to a new behaviour (never an empty morning, the one Brain question, the weekly recap's day);
-        # the old "no goals" question they replace was cut, 257 bytes. Worst case: +4,920 (143,500 to 148,420), which is those
+        # the old "no goals" question they replace was cut, 257 bytes. Worst case: +5,020 (143,500 to 148,520), which is those
         # lines plus if-goals-stale.md and if-weekly-recap.md, each read only in its own situation (every goal stale or an empty
         # morning; the recap's one day a week). Not paid for with cuts, unlike 1.0.0 and 1.1.0: the rules around these lines were
         # tuned against evals that could not be re-run when 1.2.0 was written, so none of them was shortened blind. This is the
         # first place to look for a cut. The other three jobs read exactly what they read in 1.1.1.
-        "the morning run (daily briefing + inbox check)": (["daily-executive-briefing", "inbox-triage"], 114_020, 148_420),
+        "the morning run (daily briefing + inbox check)": (["daily-executive-briefing", "inbox-triage"], 114_020, 148_520),
         "weekly marketing plan": (["prepare-weekly-marketing"], 52_600, 70_000),
         "invoice review": (["review-overdue-invoices"], 57_600, 78_300),
         "any other recurring responsibility": (["assign-work"], 71_300, 91_800),
@@ -466,13 +466,15 @@ class SizeBudget(unittest.TestCase):
     # the owner's yes and the live proof, paid for with cuts, and lowered this from 330,000. 1.1.0 added
     # commitments, cases, the Team work area, labels, the archive card and the urgent-only check under the
     # same ceiling (329,890 against 1.0.0's 329,858), and now counts the three command files as well.
-    # 1.2.0: +11,290 (331,500 to 342,790) for the eight quick wins, the first release since 0.9.0 to grow the total on purpose.
+    # 1.2.0: +11,520 (331,500 to 343,020) for the eight quick wins and three fixes, the first release since 0.9.0 to grow the total on purpose.
     # Where it went: job-templates.md 3,080 (the nine proven jobs; the six-row table it replaces left first-team-meeting, which
     # shrank by 528), if-goals-stale.md 2,659, if-weekly-recap.md 1,945, schedule-workforce 1,556 (the usage figure, pause and
     # resume, the recap setting), team-report 1,398 (the recap, the unread mailbox, the paused state, the newer version), and
-    # 1,177 across the briefing, setup, manage-team, the desk and the interview. All but the briefing's 330 bytes is read only
-    # in its own situation or with the owner in the chat.
-    ALL_INSTRUCTIONS = 342_790
+    # 1,177 across the briefing, setup, manage-team, the desk and the interview. All but the briefing's 335 bytes is read only
+    # in its own situation or with the owner in the chat. The fixes: 107 in if-quick-look.md (a quick look on request was
+    # skipping its record), 123 at the desk (a send found in Sent is recorded without a second yes), and nothing net in the
+    # briefing, where two fixes were paid for by shortening two of 1.2.0's own lines.
+    ALL_INSTRUCTIONS = 343_020
     STORED_PROMPT = 3_100           # what each recurring task stores
     MORNING_WITH_COMMITMENTS_ON = 116_000   # 1.1.0, new: a morning run for an owner who turned the commitments review on (1.2.0: +300, as above)
     REF = re.compile(r"references/([a-z0-9-]+\.md)")
@@ -1899,7 +1901,7 @@ class QuickWins(unittest.TestCase):
     def test_the_recap_is_a_setting_the_morning_run_follows_not_another_task(self):
         self.assertIn("Weekly recap (what the team handled this week, an estimate of the time saved, and what it used): not a task.", self.sw)
         self.assertIn("save `- Weekly recap: Fridays` (or their day) under Schedule; that day's morning run adds it", self.sw)
-        self.assertIn("Never say an alert was sent about a run that didn't happen, and never estimate time saved. The one exception is the weekly "
+        self.assertIn("Never say an alert was sent about a run that didn't happen, and never estimate time saved. Except in the weekly "
                       "recap: on the day a `Weekly recap` line under Schedule names, follow `references/if-weekly-recap.md`.", self.b)
         self.assertIn("**Asked about the week, or what the team was worth:** add the week's recap (`references/if-weekly-recap.md`)", self.tr)
         ftm = read(SKILLS / "first-team-meeting" / "SKILL.md")
@@ -1942,7 +1944,7 @@ class QuickWins(unittest.TestCase):
     def test_one_brain_question_a_day_and_none_on_a_busy_desk(self):
         self.assertIn("at most one question (`references/just-in-time.md`). **One Brain question:** with no other question today and fewer than "
                       "five things waiting on the owner, ask one short one that fills a gap the team met in Pricing, FAQs or Policies", self.b)
-        self.assertIn("`manage-team` saves the answer, in a chat they are in", self.b)
+        self.assertIn("`manage-team` saves the answer.", self.b)
         self.assertIn("skip any already asked in the last 7 days", read(REFS / "just-in-time.md"))
         self.assertIn("Scheduled runs never create or change rules", read(REFS / "owner-corrections.md"))
         self.assertIn("An answer to a customer question, or to the briefing's Brain question", read(SKILLS / "manage-team" / "SKILL.md"))
@@ -1991,6 +1993,37 @@ class QuickWins(unittest.TestCase):
                      "Never update or install anything yourself"]:
             self.assertIn(must, self.tr)
         self.assertIn("Read-only: this skill changes nothing.", self.tr)
+
+    # the three behaviour cases recorded as failing since 12 November 2026 (tests/README.md, "Eval results")
+    def test_a_quick_look_on_request_writes_its_record(self):
+        q = read(SizeBudget.ref("if-quick-look.md"))
+        # the bullets used to follow "During setup, when email is the first job, it is:", so a quick look the owner
+        # asked for could be read as exempt; one run said "I didn't write a Notion run record"
+        self.assertIn("**Every quick look, on request or during setup, is all of this:**\n- **Its record first, as in any run**", q)
+        self.assertIn("a quick look is never too small for one", q)
+        self.assertNotIn("when email is the first job, it is:", q)
+
+    def test_a_send_found_in_sent_is_recorded_without_a_second_yes(self):
+        desk = read(SKILLS / "review-approvals" / "SKILL.md")
+        self.assertIn("Found: it went: say so and record it now as step 4 says, without asking again "
+                      "(writing down what already happened needs no new yes), and send nothing.", desk)
+        self.assertIn("Never send twice blind", desk)
+
+    def test_the_quiet_day_fix_is_on_the_first_screen_and_the_closing_message_keeps_the_opening_line(self):
+        self.assertIn("never the problem without its step, and never only under Details", self.b)
+        self.assertIn("shortened: the opening line verbatim, today's priorities in one line each", self.b)
+
+    def test_the_plugin_has_a_privacy_note_and_it_matches_the_code(self):
+        note = read(PLUGIN / "PRIVACY.md")
+        self.assertIn("[Privacy](PRIVACY.md)", read(PLUGIN / "README.md"))
+        self.assertIn("(plugins/ai-workforce/PRIVACY.md)", read(ROOT / "README.md"))
+        for must in ["There is no AI Workforce server, account, analytics or tracking", "sends nothing anywhere"]:
+            self.assertIn(must, note)
+        for host in re.findall(r'"url": "https://([^/"]+)', read(PLUGIN / ".mcp.json")):     # every bundled connection is named
+            self.assertIn(host, note)
+        lock = read(PLUGIN / "hooks" / "send_lock.py")                                       # and the lock really makes no network call
+        for net in ["import urllib", "import requests", "import socket", "import http", "urlopen", "subprocess"]:
+            self.assertNotIn(net, lock)
 
     def test_the_freeze_was_broken_on_purpose_and_the_readme_says_so(self):
         r = read(PLUGIN / "README.md")
