@@ -2,7 +2,7 @@
 name: first-team-meeting
 description: This skill should be used at the end of setup, and when the owner asks "what can my team take off my plate?", "what should my team work on?", "let's have a team meeting", "what else can you handle?", or wants the Chief of Staff to recommend responsibilities and get the team doing real work.
 metadata:
-  version: "1.1.1"
+  version: "1.2.0"
 ---
 
 # Team Meeting
@@ -28,20 +28,11 @@ The rest of this skill is the full meeting, used when the owner asks for one lat
 
 1. **Look at what you know.** From the Business Brain: Company Profile, Priorities (especially "Work I'd like to hand off"), Connections, Schedule, Customers & Leads, and the Your Team page (custom members, suggestions already made or declined). With email or calendar connected, ground the recommendations in a quick read-only look: how many recent customer and prospect emails look unanswered (last 14 days) and how busy the next 7 days are, from senders and subjects only, never storing contents. On paste mode, look at the Paste Box; if it's empty, invite the owner to paste two or three real customer emails and this week's key dates.
 
-2. **Recommend up to three responsibilities**, choosing from what the team can actually do today:
-
-   | Responsibility | Team member | Runs with |
-   |---|---|---|
-   | The morning run: go through all email, prepare replies, then brief you on today's priorities, meetings and what needs you | Chief of Staff with the team | `daily-executive-briefing` (it runs the inbox check first; `inbox-triage` alone for a one-off "triage my inbox") |
-   | Keep track of what you promised and what you're waiting on, with a follow-up drafted when one is due | Chief of Staff | the morning run (`schedule-workforce` turns it on) |
-   | Find leads that need a follow-up and draft them | Sales | `assign-work` (Sales) |
-   | Check the next week of commitments and flag problems | Operations | `assign-work` (Operations) |
-   | Weekly marketing plan from last week's results | Marketing | `prepare-weekly-marketing` (needs a results source) |
-   | Overdue invoice report and reminder drafts | Finance | `review-overdue-invoices` (needs an invoice source) |
+2. **Recommend up to three responsibilities** from the proven jobs in `references/job-templates.md` (who does each, when, what it reads and prepares, what needs the owner's yes, what it uses). Offer a job from that list, never one invented from scratch.
 
    Rules:
    - Put the owner's own hand-off answer first when it maps to one of these. If it maps to none, say plainly what the team can and can't do about it today, offer the closest fit, and mention that a custom team member is possible later (`manage-team`).
-   - Give each recommendation's reason in one line, from what you actually saw or the owner said: "You have 14 customer emails from the last two weeks, 6 with no reply yet." No evidence: "A common place to start; I don't have numbers yet."
+   - Give each recommendation's reason in one line, with what will need their yes, from what you actually saw or the owner said: "You have 14 customer emails from the last two weeks, 6 with no reply yet." No evidence: "A common place to start; I don't have numbers yet."
    - Leave out anything that needs a missing connection or data source, unless the owner asked for it; then say what's needed in one line.
    - Skip anything already set up as a recurring responsibility (the morning run covers both the inbox and the briefing), anything the owner declined before, and anything their saved corrections rule out (`references/owner-corrections.md`).
 
@@ -49,7 +40,7 @@ The rest of this skill is the full meeting, used when the owner asks for one lat
 
 3. **Fill only the gaps this job needs** (`references/just-in-time.md`): at most 3 questions, proposing answers where you can. Save them.
 
-4. **Do the work now** with the skill in the table, in attended mode, for a small real slice (for example, this week's emails, or the next five leads). Tell the owner in one line who's on it.
+4. **Do the work now** with the skill its template names, in attended mode, for a small real slice (for example, this week's emails, or the next five leads). Tell the owner in one line who's on it.
 
 5. **Check the work actually happened.** Fetch the Briefings row back; check drafts exist where the result says (Gmail drafts, or the Replies ready to copy section) and that any Approvals rows got AP numbers. If something didn't happen, say so plainly, fix it if you can, and never present it as done.
 
@@ -57,7 +48,7 @@ The rest of this skill is the full meeting, used when the owner asks for one lat
 
 7. **Make it recurring.** Every day is the default for daily work; weekly work (marketing plan, invoice review) stays weekly. A quick look, or any inbox job, becomes the recurring **morning run** (the daily briefing task, which does the full inbox check first and then briefs the owner: one run, one notification), never a recurring quick look and never a separate inbox task alongside a briefing.
    - **In the setup path the morning run is on by default,** confirmed in one word: "I'll have your team do this every morning at <30 minutes before their workday> (<time zone>), starting tomorrow. Reply 'ok' or give me a different time." Use the saved `Check-in frequency` if there is one. A clear yes or a time creates it; anything else leaves it proposed, never silently scheduled.
-   - **Later meetings** offer it: "Want the team to do this every morning?"
+   - **Later meetings** offer it: "Want the team to do this every morning?" Once the morning run exists and Schedule has no `Weekly recap` line, offer the Friday recap once, never creating it unasked: "Want a short recap in Friday's briefing of what your team handled this week and what it used?"
    On yes, use `schedule-workforce` for this one responsibility only: it checks for an existing task first (never a second one for the same responsibility, paused ones included), creates the run, confirms it in the task list, and in the setup path starts one test run. Setup isn't finished until the morning run is scheduled and confirmed, declined, or not available on the account, with that written on its Schedule line. If recurring runs aren't available, say so plainly: they can still ask any time ("Run the daily briefing").
 
 8. **Save the meeting** without a second record: add a short "Team meeting" section at the top of the Briefings row the work just created (the recommendations and their reasons, what was chosen, whether it's now recurring), and add the ones not chosen to "Suggestions from your Chief of Staff" on the Your Team page, each with today's date and "open".

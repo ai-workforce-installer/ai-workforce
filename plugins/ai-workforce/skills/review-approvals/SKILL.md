@@ -2,7 +2,7 @@
 name: review-approvals
 description: This skill should be used when the user says "clear my desk", "go", "what's waiting for me", "what needs me", "review my approvals", "approve AP-12", "send all ready", "finish yesterday's queue", "what does the team need from me", answers or steers the team's items in plain words ("two is fine", "send it", "try again", "look into three", "one isn't my problem", "decline those invitations", "that's already done", "snooze it until Tuesday", "I'm waiting on Dana until Friday", "remind me if they haven't replied", "stop tracking this"), or wants to go through everything the AI team has waiting on them and decide on each item. Load it before acting on any reply to those items, however short ("ok", "looks good"), or sending or changing anything on the owner's say-so.
 metadata:
-  version: "1.1.1"
+  version: "1.2.0"
 ---
 
 # The Desk (the owner's two minutes a day)
@@ -83,7 +83,7 @@ For each approved item, carry out exactly its Exact action, nothing more, one it
 - **Send message:** as "Sending on the owner's yes" says.
 - **Calendar with others:** on Google Calendar, create or change the event exactly as described, with the listed attendees. To decline an invitation the owner named, respond "no" to that event only, with no note unless the owner gave one, and never delete it. Outlook or paste mode: give the owner the exact event (title, date, time, attendees) to add themselves.
 - **Spend money, Financial record, Publish, Irreversible change (including deleting):** never perform these: give the owner the exact steps.
-- **Other:** only a reversible action Claude may take with the owner's yes; otherwise the steps.
+- **Other:** only a reversible action Claude may take with the owner's yes; otherwise the steps. A **Priority suggestion** approved: add that goal to This quarter's goals on Priorities (in place of a `not set` line, or as the next one), in the owner's wording if they changed it.
 
 **Update each row** so it's clear who finished what:
 - **Done:** the team carried it out completely (the event exists, the reply went and has its receipt), or the owner says they did their part, acknowledged it or already handled it (Owner note: their words).

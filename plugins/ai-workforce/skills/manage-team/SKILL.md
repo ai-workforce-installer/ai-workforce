@@ -2,7 +2,7 @@
 name: manage-team
 description: This skill should be used when the owner changes how the team works or who is on it, or corrects what the team thinks matters, such as "from now on…", "always…", "never…", "make those replies shorter and friendlier", "our refund policy changed", "we raised our prices", "that isn't my responsibility anymore", "stop bringing this up", "that company isn't one of my businesses anymore", "this kind of email doesn't matter to me", "family and school emails matter", "add a team member", "I'd like someone handling my podcast", "do we need another person for this?", "turn off Finance", or "remove the Podcast Producer".
 metadata:
-  version: "1.1.1"
+  version: "1.2.0"
 ---
 
 # Manage the Team
@@ -26,7 +26,8 @@ The owner should never have to rebuild a team member. They say how they want the
    | What matters now, or what to ignore | Priorities (This month's focus; Things to ignore for now) |
    | What always deserves the owner's attention ("family and school emails") | Priorities → Always worth my attention |
    | Something that isn't the owner's anymore (a business, client, account, automation) | Priorities → Not my responsibility anymore (`references/owner-corrections.md`) |
-   | An answer to a customer question | FAQs → Answered (and mark the line under Waiting for an answer "(answered <date>)") |
+   | An answer to a customer question, or to the briefing's Brain question | FAQs → Answered (and mark the line under Waiting for an answer "(answered <date>)"); a price or policy: its row above |
+   | Another inbox customers write to | Workforce Settings → Where things live: `- Another inbox customers write to: <address> (not connected)`, or `none` |
    | Which members take part in briefings | Workforce Settings → Active departments |
    | A one-off change to a single draft | Nowhere: just change that draft |
 

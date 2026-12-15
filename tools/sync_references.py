@@ -19,11 +19,13 @@ CANONICAL_HOME = {  # file -> skill folder that owns the original
     # Read-when-needed files: each covers one situation, and is read only when it comes up.
     **{f: "assign-work" for f in ["if-asked-how-safe.md", "if-highlevel.md", "if-no-team-agents.md", "if-notification-missed.md",
        "if-old-task.md", "if-owner-corrects.md", "if-queuing-a-decision.md", "if-run-unfinished.md",
-       "if-numbers-missing.md", "if-commitments.md", "if-case.md"]},                       # 1.1.0
+       "if-numbers-missing.md", "if-commitments.md", "if-case.md",                         # 1.1.0
+       "if-goals-stale.md", "if-weekly-recap.md"]},                                        # 1.2.0
     **{f: "inbox-triage" for f in ["if-inbox-gap.md", "if-quick-look.md", "if-urgent-only.md", "if-search-stops.md"]},
     "if-proving-live.md": "workforce-self-test",   # the live acceptance script: only the self-test reads it
     **{f: "setup-workforce" for f in ["interview.md", "notion-schema.md", "page-templates.md"]},
     "scheduled-prompts.md": "schedule-workforce",
+    "job-templates.md": "first-team-meeting",      # 1.2.0: the proven jobs the team meeting offers; scheduling reads its usage column
     "scheduled-run-rules.md": "schedule-workforce",
     "inbox-coverage.md": "inbox-triage",
 }
