@@ -41,7 +41,7 @@ You get six short lines: the version you're on, how your team will run in that c
 1. Optional: connect Notion and your email and calendar apps now. If you skip this, setup asks what you use and walks you through connecting each one, waiting until it works. Only Notion is required.
 2. Start a **new** chat and send: `Set up my AI team. My website is [your website].`
 
-In one sitting, your Chief of Staff connects your apps, learns your business from your website, and has the team do its first real job with you. After that, just talk to your team: "Clear my desk" (everything waiting on you, one card at a time), "Have Marketing work on this", "What's my team been working on?", "Can someone handle this every Friday?", "Pause the team"
+In one sitting, your Chief of Staff connects your apps, learns your business from your website, and has the team do its first real job with you. After that, just talk to your team: "Clear my desk" (everything waiting on you, one card at a time), "Have Marketing work on this", "What's my team been working on?", "Can someone handle this every Friday?", "Pause the team", "How's my pipeline?", "Set the weekly budget to 500". From your phone, without opening Claude: put the Gmail label **Team/To do** on an email, or forward it to yourself with a first line that starts "Team" and says what you want.
 
 ## Updating
 

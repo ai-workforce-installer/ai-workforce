@@ -191,7 +191,8 @@ def handed_over(threads, handled_ids=()):
     Returns the open-work rows, the label changes, and what was sent (always nothing)."""
     rows, labels, handled, sent = [], [], [], []
     for th in threads:
-        note = th.get("to_self") and th.get("in_sent")         # really sent by the owner; a look-alike From is not in Sent
+        note = (th.get("to_self") and th.get("in_sent")        # really sent by the owner; a look-alike From is not in Sent
+                and (th.get("top_line") or "").lower().startswith("team"))   # and meant for the team, not a note to themselves
         if not (th.get("labelled") or note) or th["id"] in handled_ids:
             continue
         asked = th.get("top_line") if note and th.get("top_line") else "the thread's own next step"

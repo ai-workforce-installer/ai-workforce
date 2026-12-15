@@ -12,7 +12,7 @@ Read this only when a run started by a recurring task finds a `Weekly usage budg
 
 - **Say which mode, and why,** right after the Result in the report and the notification, and in the record as `Mode: lean (412 of 500 tool calls used this week)`: "Running lean: your team has used 412 of its 500 tool calls this week. Say 'set the weekly budget to 700' to change it."
 - **Result:** lean is Complete when its job was done; minimal is Partial, on purpose, and is said that way, not as a failure.
-- **Never skipped in any mode:** this run's record and its honest Result, every safety rule and the send lock, and the one notification.
+- **Never skipped in any mode:** this run's record and its honest Result, every safety rule and the send lock, and the one notification (where the morning message goes inside Claude Duet's brief, that file's rules decide it).
 - **The week's records can't be read:** run normally, and say the budget could not be checked.
 
 Tool calls are a rough measure. Claude doesn't show a plugin its plan's own limits, so this is the owner's own ceiling, not their plan's.
